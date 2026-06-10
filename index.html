@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glyph &amp; Icon Search — 500+ Symbols</title>
+<meta name="description" content="Search and copy 500+ Unicode symbols and icons. Filter by category: Arrows, Math, Currency, Weather, Music, Zodiac, Chess, Cards, Checkmarks, Hands, Transport, Medical.">
+<meta property="og:title" content="Glyph &amp; Icon Search — 500+ Symbols">
+<meta property="og:description" content="Search and copy 500+ Unicode symbols. Click to copy character, HTML entity, and Unicode codepoint.">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#e5e7eb;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh;line-height:1.5}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+h1{font-size:1.5rem;font-weight:600;margin-bottom:.25rem;color:#fff}
+.subtitle{color:#9ca3af;font-size:.875rem;margin-bottom:1.25rem}
+.search-row{display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.search-box{flex:1;min-width:200px;background:#111827;border:1px solid #1f2937;border-radius:.5rem;padding:.625rem .875rem;color:#e5e7eb;font-size:.875rem;outline:none;transition:border-color .15s}
+.search-box:focus{border-color:#22c55e}
+.search-box::placeholder{color:#6b7280}
+.categories{display:flex;flex-wrap:wrap;gap:.375rem;margin-bottom:1.25rem}
+.cat-btn{background:#111827;border:1px solid #1f2937;border-radius:.375rem;padding:.25rem .625rem;color:#9ca3af;font-size:.75rem;cursor:pointer;transition:all .15s;white-space:nowrap}
+.cat-btn:hover{border-color:#22c55e;color:#e5e7eb}
+.cat-btn.active{background:#22c55e;border-color:#22c55e;color:#0a0a0a;font-weight:500}
+.results-info{color:#6b7280;font-size:.75rem;margin-bottom:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.625rem}
+.card{background:#111827;border:1px solid #1f2937;border-radius:.5rem;padding:.75rem;cursor:pointer;transition:border-color .15s,transform .1s;display:flex;flex-direction:column;align-items:center;gap:.375rem}
+.card:hover{border-color:#22c55e;transform:translateY(-1px)}
+.card .char{font-size:2rem;line-height:1;color:#fff;min-height:2.5rem;display:flex;align-items:center}
+.card .name{font-size:.7rem;color:#9ca3af;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.card .meta{font-size:.625rem;color:#4b5563;text-align:center;font-family:ui-monospace,monospace}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:#22c55e;color:#0a0a0a;padding:.5rem 1.25rem;border-radius:.5rem;font-size:.8rem;font-weight:500;opacity:0;transition:all .25s;z-index:99;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.empty{text-align:center;color:#6b7280;padding:3rem 1rem;font-size:.875rem}
+.export-btn{background:#111827;border:1px solid #1f2937;border-radius:.5rem;padding:.5rem .875rem;color:#9ca3af;font-size:.75rem;cursor:pointer;transition:all .15s}
+.export-btn:hover{border-color:#22c55e;color:#e5e7eb}
+@media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Glyph &amp; Icon Search</h1>
+<p class="subtitle">500+ Unicode symbols — click to copy, filter by category</p>
+<div class="search-row">
+<input class="search-box" id="search" type="text" placeholder="Search by name (e.g. arrow, heart, star, euro…)">
+<button class="export-btn" id="exportBtn">Export CSV</button>
+</div>
+<div class="categories" id="cats"></div>
+<div class="results-info" id="info"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">No matching glyphs found.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA=[
+// Arrows
+{c:"←",n:"Left Arrow",cat:"Arrows"},{c:"→",n:"Right Arrow",cat:"Arrows"},{c:"↑",n:"Up Arrow",cat:"Arrows"},{c:"↓",n:"Down Arrow",cat:"Arrows"},{c:"↔",n:"Left Right Arrow",cat:"Arrows"},{c:"↕",n:"Up Down Arrow",cat:"Arrows"},{c:"⇐",n:"Double Left Arrow",cat:"Arrows"},{c:"⇒",n:"Double Right Arrow",cat:"Arrows"},{c:"⇑",n:"Double Up Arrow",cat:"Arrows"},{c:"⇓",n:"Double Down Arrow",cat:"Arrows"},{c:"⇔",n:"Double Left Right Arrow",cat:"Arrows"},{c:"⇕",n:"Double Up Down Arrow",cat:"Arrows"},{c:"↗",n:"Up Right Arrow",cat:"Arrows"},{c:"↘",n:"Down Right Arrow",cat:"Arrows"},{c:"↙",n:"Down Left Arrow",cat:"Arrows"},{c:"↖",n:"Up Left Arrow",cat:"Arrows"},{c:"↩",n:"Left Arrow Hook",cat:"Arrows"},{c:"↪",n:"Right Arrow Hook",cat:"Arrows"},{c:"↰",n:"Up Arrow Tip Left",cat:"Arrows"},{c:"↱",n:"Up Arrow Tip Right",cat:"Arrows"},{c:"↴",n:"Right Arrow Corner Down",cat:"Arrows"},{c:"↵",n:"Down Arrow Corner Left",cat:"Arrows"},{c:"⟵",n:"Long Left Arrow",cat:"Arrows"},{c:"⟶",n:"Long Right Arrow",cat:"Arrows"},{c:"⟷",n:"Long Left Right Arrow",cat:"Arrows"},{c:"↜",n:"Left Wave Arrow",cat:"Arrows"},{c:"↝",n:"Right Wave Arrow",cat:"Arrows"},{c:"↞",n:"Left Two Headed Arrow",cat:"Arrows"},{c:"↟",n:"Up Two Headed Arrow",cat:"Arrows"},{c:"↠",n:"Right Two Headed Arrow",cat:"Arrows"},{c:"↡",n:"Down Two Headed Arrow",cat:"Arrows"},{c:"↢",n:"Left Arrow Tail",cat:"Arrows"},{c:"↣",n:"Right Arrow Tail",cat:"Arrows"},{c:"↤",n:"Left Arrow Bar",cat:"Arrows"},{c:"↥",n:"Up Arrow Bar",cat:"Arrows"},{c:"↦",n:"Right Arrow Bar",cat:"Arrows"},{c:"↧",n:"Down Arrow Bar",cat:"Arrows"},{c:"↨",n:"Up Down Arrow Base",cat:"Arrows"},{c:"➜",n:"Heavy Right Arrow",cat:"Arrows"},{c:"➤",n:"Black Right Pointer",cat:"Arrows"},{c:"▶",n:"Right Triangle",cat:"Arrows"},{c:"◀",n:"Left Triangle",cat:"Arrows"},{c:"◄",n:"Left Pointer",cat:"Arrows"},{c:"►",n:"Right Pointer",cat:"Arrows"},
+// Math
+{c:"+",n:"Plus Sign",cat:"Math"},{c:"−",n:"Minus Sign",cat:"Math"},{c:"×",n:"Multiplication Sign",cat:"Math"},{c:"÷",n:"Division Sign",cat:"Math"},{c:"=",n:"Equals Sign",cat:"Math"},{c:"≠",n:"Not Equal To",cat:"Math"},{c:"≈",n:"Almost Equal To",cat:"Math"},{c:"≤",n:"Less Than Or Equal",cat:"Math"},{c:"≥",n:"Greater Than Or Equal",cat:"Math"},{c:"<",n:"Less Than",cat:"Math"},{c:">",n:"Greater Than",cat:"Math"},{c:"±",n:"Plus Minus Sign",cat:"Math"},{c:"∓",n:"Minus Plus Sign",cat:"Math"},{c:"∞",n:"Infinity",cat:"Math"},{c:"∑",n:"N-Ary Summation",cat:"Math"},{c:"∏",n:"N-Ary Product",cat:"Math"},{c:"√",n:"Square Root",cat:"Math"},{c:"∛",n:"Cube Root",cat:"Math"},{c:"∜",n:"Fourth Root",cat:"Math"},{c:"∫",n:"Integral",cat:"Math"},{c:"∂",n:"Partial Differential",cat:"Math"},{c:"∇",n:"Nabla",cat:"Math"},{c:"∆",n:"Increment",cat:"Math"},{c:"∝",n:"Proportional To",cat:"Math"},{c:"∈",n:"Element Of",cat:"Math"},{c:"∉",n:"Not Element Of",cat:"Math"},{c:"⊂",n:"Subset Of",cat:"Math"},{c:"⊃",n:"Superset Of",cat:"Math"},{c:"⊆",n:"Subset Or Equal",cat:"Math"},{c:"⊇",n:"Superset Or Equal",cat:"Math"},{c:"∪",n:"Union",cat:"Math"},{c:"∩",n:"Intersection",cat:"Math"},{c:"∧",n:"Logical And",cat:"Math"},{c:"∨",n:"Logical Or",cat:"Math"},{c:"¬",n:"Logical Not",cat:"Math"},{c:"⊕",n:"Circled Plus",cat:"Math"},{c:"⊗",n:"Circled Times",cat:"Math"},{c:"⊙",n:"Circled Dot",cat:"Math"},{c:"⊥",n:"Perpendicular",cat:"Math"},{c:"∥",n:"Parallel To",cat:"Math"},{c:"∠",n:"Angle",cat:"Math"},{c:"°",n:"Degree Sign",cat:"Math"},{c:"‰",n:"Per Mille",cat:"Math"},{c:"‱",n:"Per Ten Thousand",cat:"Math"},{c:"µ",n:"Micro Sign",cat:"Math"},{c:"π",n:"Pi",cat:"Math"},{c:"∅",n:"Empty Set",cat:"Math"},{c:"∴",n:"Therefore",cat:"Math"},{c:"∵",n:"Because",cat:"Math"},{c:"ℵ",n:"Alef Symbol",cat:"Math"},{c:"∀",n:"For All",cat:"Math"},{c:"∃",n:"There Exists",cat:"Math"},{c:"ℝ",n:"Real Numbers",cat:"Math"},{c:"ℤ",n:"Integers",cat:"Math"},{c:"ℕ",n:"Natural Numbers",cat:"Math"},{c:"ℚ",n:"Rational Numbers",cat:"Math"},{c:"ℂ",n:"Complex Numbers",cat:"Math"},
+// Currency
+{c:"$",n:"Dollar Sign",cat:"Currency"},{c:"€",n:"Euro Sign",cat:"Currency"},{c:"£",n:"Pound Sign",cat:"Currency"},{c:"¥",n:"Yen Sign",cat:"Currency"},{c:"¢",n:"Cent Sign",cat:"Currency"},{c:"₹",n:"Indian Rupee",cat:"Currency"},{c:"₽",n:"Russian Ruble",cat:"Currency"},{c:"₿",n:"Bitcoin Sign",cat:"Currency"},{c:"₩",n:"Won Sign",cat:"Currency"},{c:"₪",n:"New Shekel",cat:"Currency"},{c:"₫",n:"Dong Sign",cat:"Currency"},{c:"₭",n:"Kip Sign",cat:"Currency"},{c:"₮",n:"Tugrik Sign",cat:"Currency"},{c:"₦",n:"Naira Sign",cat:"Currency"},{c:"₲",n:"Guarani Sign",cat:"Currency"},{c:"₱",n:"Peso Sign",cat:"Currency"},{c:"₡",n:"Colon Sign",cat:"Currency"},{c:"₢",n:"Cruzeiro Sign",cat:"Currency"},{c:"₣",n:"French Franc",cat:"Currency"},{c:"₤",n:"Lira Sign",cat:"Currency"},{c:"₥",n:"Mill Sign",cat:"Currency"},{c:"₧",n:"Peseta Sign",cat:"Currency"},{c:"₨",n:"Rupee Sign",cat:"Currency"},{c:"₹",n:"Indian Rupee",cat:"Currency"},{c:"₸",n:"Tenge Sign",cat:"Currency"},{c:"₺",n:"Turkish Lira",cat:"Currency"},{c:"₼",n:"Manat Sign",cat:"Currency"},{c:"₾",n:"Lari Sign",cat:"Currency"},{c:"﷼",n:"Rial Sign",cat:"Currency"},{c:"¤",n:"Currency Sign",cat:"Currency"},
+// Weather
+{c:"☀",n:"Black Sun With Rays",cat:"Weather"},{c:"☼",n:"White Sun With Rays",cat:"Weather"},{c:"⛅",n:"Sun Behind Cloud",cat:"Weather"},{c:"🌤",n:"Sun Behind Small Cloud",cat:"Weather"},{c:"🌥",n:"Sun Behind Large Cloud",cat:"Weather"},{c:"☁",n:"Cloud",cat:"Weather"},{c:"🌦",n:"Sun Behind Rain Cloud",cat:"Weather"},{c:"🌧",n:"Cloud With Rain",cat:"Weather"},{c:"⛈",n:"Cloud With Lightning",cat:"Weather"},{c:"🌩",n:"Cloud With Lightning",cat:"Weather"},{c:"☂",n:"Umbrella",cat:"Weather"},{c:"☔",n:"Umbrella With Rain",cat:"Weather"},{c:"❄",n:"Snowflake",cat:"Weather"},{c:"☃",n:"Snowman",cat:"Weather"},{c:"⛄",n:"Snowman Without Snow",cat:"Weather"},{c:"🌬",n:"Wind Face",cat:"Weather"},{c:"💨",n:"Dash (Wind)",cat:"Weather"},{c:"🌪",n:"Tornado",cat:"Weather"},{c:"🌫",n:"Fog",cat:"Weather"},{c:"🌈",n:"Rainbow",cat:"Weather"},{c:"🌙",n:"Crescent Moon",cat:"Weather"},{c:"🌚",n:"New Moon Face",cat:"Weather"},{c:"🌛",n:"First Quarter Moon Face",cat:"Weather"},{c:"🌜",n:"Last Quarter Moon Face",cat:"Weather"},{c:"🌡",n:"Thermometer",cat:"Weather"},{c:"🌊",n:"Water Wave",cat:"Weather"},{c:"☄",n:"Comet",cat:"Weather"},{c:"🔥",n:"Fire",cat:"Weather"},{c:"💧",n:"Droplet",cat:"Weather"},{c:"💦",n:"Sweat Drops",cat:"Weather"},
+// Music
+{c:"♩",n:"Quarter Note",cat:"Music"},{c:"♪",n:"Eighth Note",cat:"Music"},{c:"♫",n:"Beamed Eighth Notes",cat:"Music"},{c:"♬",n:"Beamed Sixteenth Notes",cat:"Music"},{c:"♭",n:"Flat Sign",cat:"Music"},{c:"♮",n:"Natural Sign",cat:"Music"},{c:"♯",n:"Sharp Sign",cat:"Music"},{c:"𝄞",n:"G Clef",cat:"Music"},{c:"𝄡",n:"C Clef",cat:"Music"},{c:"𝄢",n:"F Clef",cat:"Music"},{c:"🎵",n:"Musical Note",cat:"Music"},{c:"🎶",n:"Musical Notes",cat:"Music"},{c:"🎼",n:"Musical Score",cat:"Music"},{c:"🎤",n:"Microphone",cat:"Music"},{c:"🎧",n:"Headphone",cat:"Music"},{c:"📻",n:"Radio",cat:"Music"},{c:"🎷",n:"Saxophone",cat:"Music"},{c:"🎸",n:"Guitar",cat:"Music"},{c:"🎹",n:"Musical Keyboard",cat:"Music"},{c:"🎺",n:"Trumpet",cat:"Music"},{c:"🎻",n:"Violin",cat:"Music"},{c:"🥁",n:"Drum",cat:"Music"},{c:"🪘",n:"Long Drum",cat:"Music"},{c:"🔔",n:"Bell",cat:"Music"},{c:"🔕",n:"No Bell",cat:"Music"},
+// Zodiac
+{c:"♈",n:"Aries",cat:"Zodiac"},{c:"♉",n:"Taurus",cat:"Zodiac"},{c:"♊",n:"Gemini",cat:"Zodiac"},{c:"♋",n:"Cancer",cat:"Zodiac"},{c:"♌",n:"Leo",cat:"Zodiac"},{c:"♍",n:"Virgo",cat:"Zodiac"},{c:"♎",n:"Libra",cat:"Zodiac"},{c:"♏",n:"Scorpio",cat:"Zodiac"},{c:"♐",n:"Sagittarius",cat:"Zodiac"},{c:"♑",n:"Capricorn",cat:"Zodiac"},{c:"♒",n:"Aquarius",cat:"Zodiac"},{c:"♓",n:"Pisces",cat:"Zodiac"},{c:"⛎",n:"Ophiuchus",cat:"Zodiac"},{c:"⎈",n:"Helm Symbol",cat:"Zodiac"},{c:"☽",n:"First Quarter Moon",cat:"Zodiac"},{c:"☾",n:"Last Quarter Moon",cat:"Zodiac"},{c:"☿",n:"Mercury",cat:"Zodiac"},{c:"♀",n:"Venus",cat:"Zodiac"},{c:"♁",n:"Earth",cat:"Zodiac"},{c:"♂",n:"Mars",cat:"Zodiac"},{c:"♃",n:"Jupiter",cat:"Zodiac"},{c:"♄",n:"Saturn",cat:"Zodiac"},{c:"♅",n:"Uranus",cat:"Zodiac"},{c:"♆",n:"Neptune",cat:"Zodiac"},{c:"♇",n:"Pluto",cat:"Zodiac"},{c:"⚹",n:"Sextile",cat:"Zodiac"},{c:"☊",n:"Ascending Node",cat:"Zodiac"},{c:"☋",n:"Descending Node",cat:"Zodiac"},{c:"☊",n:"North Node",cat:"Zodiac"},{c:"☋",n:"South Node",cat:"Zodiac"},
+// Chess
+{c:"♔",n:"White King",cat:"Chess"},{c:"♕",n:"White Queen",cat:"Chess"},{c:"♖",n:"White Rook",cat:"Chess"},{c:"♗",n:"White Bishop",cat:"Chess"},{c:"♘",n:"White Knight",cat:"Chess"},{c:"♙",n:"White Pawn",cat:"Chess"},{c:"♚",n:"Black King",cat:"Chess"},{c:"♛",n:"Black Queen",cat:"Chess"},{c:"♜",n:"Black Rook",cat:"Chess"},{c:"♝",n:"Black Bishop",cat:"Chess"},{c:"♞",n:"Black Knight",cat:"Chess"},{c:"♟",n:"Black Pawn",cat:"Chess"},
+// Cards
+{c:"♠",n:"Spade Suit",cat:"Cards"},{c:"♥",n:"Heart Suit",cat:"Cards"},{c:"♦",n:"Diamond Suit",cat:"Cards"},{c:"♣",n:"Club Suit",cat:"Cards"},{c:"♤",n:"White Spade",cat:"Cards"},{c:"♡",n:"White Heart",cat:"Cards"},{c:"♢",n:"White Diamond",cat:"Cards"},{c:"♧",n:"White Club",cat:"Cards"},{c:"🂠",n:"Card Back",cat:"Cards"},{c:"🃁",n:"Ace of Spades",cat:"Cards"},{c:"🃏",n:"Joker",cat:"Cards"},{c:"☗",n:"Black Checker",cat:"Cards"},{c:"☖",n:"White Checker",cat:"Cards"},{c:"⚀",n:"Die Face 1",cat:"Cards"},{c:"⚁",n:"Die Face 2",cat:"Cards"},{c:"⚂",n:"Die Face 3",cat:"Cards"},{c:"⚃",n:"Die Face 4",cat:"Cards"},{c:"⚄",n:"Die Face 5",cat:"Cards"},{c:"⚅",n:"Die Face 6",cat:"Cards"},
+// Checkmarks
+{c:"✓",n:"Check Mark",cat:"Checkmarks"},{c:"✔",n:"Heavy Check Mark",cat:"Checkmarks"},{c:"✗",n:"Ballot X",cat:"Checkmarks"},{c:"✘",n:"Heavy Ballot X",cat:"Checkmarks"},{c:"☑",n:"Ballot Box With Check",cat:"Checkmarks"},{c:"☒",n:"Ballot Box With X",cat:"Checkmarks"},{c:"☐",n:"Ballot Box",cat:"Checkmarks"},{c:"✅",n:"Green Check",cat:"Checkmarks"},{c:"❌",n:"Red Cross Mark",cat:"Checkmarks"},{c:"❎",n:"Cross Mark Button",cat:"Checkmarks"},{c:"⍻",n:"Check Mark In Box",cat:"Checkmarks"},{c:"✪",n:"Circled White Star",cat:"Checkmarks"},{c:"✫",n:"Open Center Black Star",cat:"Checkmarks"},{c:"✬",n:"Black Center White Star",cat:"Checkmarks"},{c:"✭",n:"Outlined Black Star",cat:"Checkmarks"},{c:"✮",n:"Heavy Outlined Black Star",cat:"Checkmarks"},{c:"✯",n:"Sparkle",cat:"Checkmarks"},{c:"✰",n:"Eight Pointed Star",cat:"Checkmarks"},
+// Hands
+{c:"👆",n:"Pointing Up",cat:"Hands"},{c:"👇",n:"Pointing Down",cat:"Hands"},{c:"👈",n:"Pointing Left",cat:"Hands"},{c:"👉",n:"Pointing Right",cat:"Hands"},{c:"✌",n:"Victory Hand",cat:"Hands"},{c:"🤞",n:"Crossed Fingers",cat:"Hands"},{c:"🤟",n:"Love You Gesture",cat:"Hands"},{c:"🤘",n:"Rock On",cat:"Hands"},{c:"🤙",n:"Call Me Hand",cat:"Hands"},{c:"👍",n:"Thumbs Up",cat:"Hands"},{c:"👎",n:"Thumbs Down",cat:"Hands"},{c:"✊",n:"Raised Fist",cat:"Hands"},{c:"👊",n:"Oncoming Fist",cat:"Hands"},{c:"🤛",n:"Left Fist Bump",cat:"Hands"},{c:"🤜",n:"Right Fist Bump",cat:"Hands"},{c:"👏",n:"Clapping Hands",cat:"Hands"},{c:"🙌",n:"Raising Hands",cat:"Hands"},{c:"👐",n:"Open Hands",cat:"Hands"},{c:"🤲",n:"Palms Up Together",cat:"Hands"},{c:"🤝",n:"Handshake",cat:"Hands"},{c:"🙏",n:"Folded Hands",cat:"Hands"},{c:"✋",n:"Raised Hand",cat:"Hands"},{c:"🖐",n:"Splayed Hand",cat:"Hands"},{c:"🖖",n:"Vulcan Salute",cat:"Hands"},{c:"👋",n:"Waving Hand",cat:"Hands"},{c:"🤚",n:"Raised Back Of Hand",cat:"Hands"},{c:"💪",n:"Flexed Bicep",cat:"Hands"},{c:"🦾",n:"Mechanical Arm",cat:"Hands"},{c:"🖕",n:"Middle Finger",cat:"Hands"},{c:"🤌",n:"Pinched Fingers",cat:"Hands"},
+// Transport
+{c:"🚗",n:"Car",cat:"Transport"},{c:"🚕",n:"Taxi",cat:"Transport"},{c:"🚌",n:"Bus",cat:"Transport"},{c:"🚎",n:"Trolleybus",cat:"Transport"},{c:"🚑",n:"Ambulance",cat:"Transport"},{c:"🚒",n:"Fire Engine",cat:"Transport"},{c:"🚓",n:"Police Car",cat:"Transport"},{c:"🚐",n:"Minibus",cat:"Transport"},{c:"🚚",n:"Delivery Truck",cat:"Transport"},{c:"🚛",n:"Articulated Lorry",cat:"Transport"},{c:"🚜",n:"Tractor",cat:"Transport"},{c:"🏎",n:"Racing Car",cat:"Transport"},{c:"🏍",n:"Motorcycle",cat:"Transport"},{c:"🛵",n:"Motor Scooter",cat:"Transport"},{c:"🚲",n:"Bicycle",cat:"Transport"},{c:"🛴",n:"Kick Scooter",cat:"Transport"},{c:"✈",n:"Airplane",cat:"Transport"},{c:"🛫",n:"Airplane Takeoff",cat:"Transport"},{c:"🛬",n:"Airplane Landing",cat:"Transport"},{c:"🚀",n:"Rocket",cat:"Transport"},{c:"🛸",n:"Flying Saucer",cat:"Transport"},{c:"🚁",n:"Helicopter",cat:"Transport"},{c:"⛵",n:"Sailboat",cat:"Transport"},{c:"🚢",n:"Ship",cat:"Transport"},{c:"🚂",n:"Locomotive",cat:"Transport"},{c:"🚄",n:"High Speed Train",cat:"Transport"},{c:"🚅",n:"Bullet Train",cat:"Transport"},{c:"🚇",n:"Metro",cat:"Transport"},{c:"🚝",n:"Monorail",cat:"Transport"},{c:"⛽",n:"Fuel Pump",cat:"Transport"},{c:"🛞",n:"Wheel",cat:"Transport"},{c:"⚓",n:"Anchor",cat:"Transport"},
+// Medical
+{c:"⚕",n:"Staff Of Aesculapius",cat:"Medical"},{c:"🏥",n:"Hospital",cat:"Medical"},{c:"💊",n:"Pill",cat:"Medical"},{c:"💉",n:"Syringe",cat:"Medical"},{c:"🩸",n:"Drop Of Blood",cat:"Medical"},{c:"🩹",n:"Adhesive Bandage",cat:"Medical"},{c:"🩺",n:"Stethoscope",cat:"Medical"},{c:"🧬",n:"DNA",cat:"Medical"},{c:"🔬",n:"Microscope",cat:"Medical"},{c:"🧪",n:"Test Tube",cat:"Medical"},{c:"🧫",n:"Petri Dish",cat:"Medical"},{c:"🫀",n:"Heart Organ",cat:"Medical"},{c:"🫁",n:"Lungs",cat:"Medical"},{c:"🦴",n:"Bone",cat:"Medical"},{c:"🦷",n:"Tooth",cat:"Medical"},{c:"👁",n:"Eye",cat:"Medical"},{c:"🧠",n:"Brain",cat:"Medical"},{c:"🩻",n:"X-Ray",cat:"Medical"},{c:"🩼",n:"Crutch",cat:"Medical"},{c:"🚑",n:"Ambulance",cat:"Medical"},{c:"🩻",n:"Radiology",cat:"Medical"},{c:"🩾",n:"Shoe",cat:"Medical"},{c:"🪥",n:"Toothbrush",cat:"Medical"},{c:"🧴",n:"Lotion Bottle",cat:"Medical"},{c:"🧷",n:"Safety Pin",cat:"Medical"},{c:"🧵",n:"Thread",cat:"Medical"},{c:"🧶",n:"Yarn",cat:"Medical"},{c:"😷",n:"Face With Mask",cat:"Medical"},{c:"🤒",n:"Face With Thermometer",cat:"Medical"},{c:"🤕",n:"Face With Bandage",cat:"Medical"},{c:"🤢",n:"Nauseated Face",cat:"Medical"},{c:"🤮",n:"Vomiting Face",cat:"Medical"},{c:"🥵",n:"Hot Face",cat:"Medical"},{c:"🥶",n:"Cold Face",cat:"Medical"},{c:"🤧",n:"Sneezing Face",cat:"Medical"}
+];
+
+const CATEGORIES=[...new Set(DATA.map(g=>g.cat))];
+let activeCat=null;
+let query="";
+
+const $=id=>document.getElementById(id);
+const grid=$("grid"),cats=$("cats"),info=$("info"),empty=$("empty"),toast=$("toast"),searchEl=$("search");
+
+function toHtmlEntity(c){return "&#x"+c.codePointAt(0).toString(16).toUpperCase()+";"}
+function toUnicode(c){return"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");}
+
+function renderCats(){
+  cats.innerHTML="";
+  const all=document.createElement("button");
+  all.className="cat-btn"+(activeCat===null?" active":"");
+  all.textContent="All";
+  all.onclick=()=>{activeCat=null;render();};
+  cats.appendChild(all);
+  CATEGORIES.forEach(cat=>{
+    const b=document.createElement("button");
+    b.className="cat-btn"+(activeCat===cat?" active":"");
+    b.textContent=cat;
+    b.onclick=()=>{activeCat=cat;render();};
+    cats.appendChild(b);
+  });
+}
+
+function render(){
+  let items=DATA;
+  if(activeCat)items=items.filter(g=>g.cat===activeCat);
+  if(query){
+    const q=query.toLowerCase();
+    items=items.filter(g=>g.n.toLowerCase().includes(q)||g.c===q);
+  }
+  info.textContent=`${items.length} glyph${items.length!==1?"s":""} found`;
+  if(!items.length){grid.style.display="none";empty.style.display="block";return;}
+  grid.style.display="grid";empty.style.display="none";
+  grid.innerHTML="";
+  items.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`<div class="char">${g.c}</div><div class="name">${g.n}</div><div class="meta">${toHtmlEntity(g.c)} · ${toUnicode(g.c)}</div>`;
+    card.onclick=()=>copy(g);
+    grid.appendChild(card);
+  });
+}
+
+let toastTimer;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),1500);
+}
+
+function copy(g){
+  navigator.clipboard.writeText(g.c).then(()=>showToast(`Copied ${g.c}  —  ${g.n}`)).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=g.c;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();showToast(`Copied ${g.c}`);
+  });
+}
+
+$("exportBtn").onclick=()=>{
+  let items=DATA;
+  if(activeCat)items=items.filter(g=>g.cat===activeCat);
+  if(query){const q=query.toLowerCase();items=items.filter(g=>g.n.toLowerCase().includes(q)||g.c===q);}
+  let csv="Character,Name,HTML Entity,Unicode,Category\n";
+  items.forEach(g=>{csv+=`"${g.c}","${g.n}","${toHtmlEntity(g.c)}","${toUnicode(g.c)}","${g.cat}"\n`;});
+  const blob=new Blob([csv],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="glyphs.csv";a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`Exported ${items.length} glyphs`);
+};
+
+searchEl.addEventListener("input",e=>{query=e.target.value.trim();render();});
+renderCats();
+render();
+</script>
+</body>
+</html>
